@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Report a water issue</h1>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Category<select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+<label>Severity<select name="severity">{% for s in severity %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label>Location<input name="location" maxlength="200" required></label>
+<label>Description<textarea name="description" maxlength="1000" rows="4" required></textarea></label>
+<label>Photo (optional, up to 3 MB)<input type="file" name="photo" accept=".jpg,.jpeg,.png"></label>
+<button>Submit report</button></form>{% endblock %}

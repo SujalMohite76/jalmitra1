@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h1>Reported issues</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Search category, place or status" aria-label="Search"><button>Search</button></form>
+{% for i in issues %}<article class="card"><h2>{{ i.category }} at {{ i.location }}</h2>
+<p><b>{{ i.status }}</b>. {{ i.severity }} severity, reported {{ i.created }}</p><p>{{ i.description }}</p>
+{% if i.photo %}<img src="/static/uploads/{{ i.photo }}" alt="Photo of the reported issue">{% endif %}
+{% if i.remark %}<p><b>Authority response:</b> {{ i.remark }}</p>{% endif %}
+<form method="post" action="/support/{{ i.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>I face this too ({{ i.votes }})</button></form>
+{% if session.role == "admin" %}<form method="post" action="/update/{{ i.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<select name="status" aria-label="Status">{% for s in statuses %}<option {% if s == i.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<input name="remark" value="{{ i.remark }}" placeholder="Response" aria-label="Response"><button>Save update</button></form>{% endif %}
+</article>{% else %}<p>No issues found.</p>{% endfor %}{% endblock %}

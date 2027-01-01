@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Every drop counts. Report the ones we're losing.</h1>
+<p>JalMitra lets residents report water problems, support reports from neighbours and follow each one until it is fixed (SDG 6).</p>
+<div class="stats">{% for s, n in stats.items() %}<div><b>{{ n }}</b>{{ s }}</div>{% endfor %}</div>
+<h2>Reports by category</h2>
+{% for c in cats %}<p>{{ c.category }} ({{ c.n }})<meter max="{{ cats[0].n }}" value="{{ c.n }}"></meter></p>{% else %}<p>No reports yet.</p>{% endfor %}
+{% endblock %}
